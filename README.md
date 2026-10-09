@@ -1,6 +1,6 @@
 # Workplace Absenteeism Prediction
 
-A beginner, end-to-end data science project that predicts how many hours an employee is likely to be absent from work, using the **Absenteeism at Work** dataset from the UCI Machine Learning Repository.
+An end-to-end data science project that predicts how many hours an employee is likely to be absent from work, using the **Absenteeism at Work** dataset from the UCI Machine Learning Repository.
 
 ## Project Overview
 
@@ -56,20 +56,16 @@ The final model selected was **Random Forest Regressor (tuned)**, chosen because
 
 ## How to Run the Notebook
 
-1. Clone this repository:
-   ```bash
-   git clone <your-repo-url>
-   cd <your-repo-name>
-   ```
-2. Install the required packages:
-   ```bash
-   pip install pandas numpy matplotlib seaborn scikit-learn jupyter
-   ```
-3. Launch Jupyter and open the notebook:
-   ```bash
-   jupyter notebook Workplace_Absenteeism_Prediction.ipynb
-   ```
-4. Run all cells from top to bottom (`Kernel` → `Restart & Run All`). The notebook runs end-to-end without errors and does not require any file paths to be changed, as long as `Absenteeism_at_work.csv` stays in the same folder as the notebook.
+Quick View (No Setup Needed)
+
+Just want to see the analysis? Click on `Workplace_Absenteeism_Prediction.ipynb` above — GitHub renders the notebook directly in your browser, with all charts and results already visible. No installation required.
+
+Want to actually run the code yourself without installing anything locally? Open it in Google Colab:
+
+1. Go to [Google Colab](https://colab.research.google.com).
+2. Click **File → Open notebook → GitHub** tab.
+3. Paste this repository's URL and open `Workplace_Absenteeism_Prediction.ipynb`.
+4. Upload `Absenteeism_at_work.csv` using the file icon on the left sidebar before running the cells, since Colab doesn't automatically see files from the GitHub repo.
 
 ## Repository Contents
 
@@ -84,4 +80,4 @@ The final model selected was **Random Forest Regressor (tuned)**, chosen because
 
 ## Author
 
-Lisabet
+Elizabeth Abolarin
