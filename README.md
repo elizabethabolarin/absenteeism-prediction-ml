@@ -53,7 +53,7 @@ The final model selected was the **untuned Random Forest Regressor**, chosen bec
 | RMSE | 6.21 hours |
 | R² | 0.35 |
 
-**Note on the log-transform fix:** An earlier version of this project trained models directly on the raw, heavily right-skewed `Absenteeism time in hours`, which produced R² scores near zero or negative and an RMSE noticeably larger than MAE — a classic sign of a few extreme outliers dominating the squared-error metrics. Training every model on `log(hours + 1)` instead (converting predictions back to real hours before scoring) fixed this: R² for three of the four models moved from negative to positive, and both MAE and RMSE dropped substantially. A single Decision Tree is the exception — it became markedly *less* reliable under the log transform, which highlights how unstable a single tree can be on a small (706-row) dataset compared to the ensemble methods (Random Forest, Gradient Boosting).
+**Note on the log-transform fix:** An earlier version of this project trained models directly on the raw, heavily right-skewed `Absenteeism time in hours`, which produced R² scores as negative and an RMSE noticeably larger than MAE — a classic sign of a few extreme outliers dominating the squared-error metrics. Training every model on `log(hours + 1)` instead (converting predictions back to real hours before scoring) fixed this: R² for three of the four models moved from negative to positive, and both MAE and RMSE dropped substantially. A single Decision Tree is the exception — it became markedly *less* reliable under the log transform, which highlights how unstable a single tree can be on a small (706-row) dataset compared to the ensemble methods (Random Forest, Gradient Boosting).
 
 ## How to Run the Notebook
 
