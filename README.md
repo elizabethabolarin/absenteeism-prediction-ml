@@ -74,7 +74,7 @@ The easiest way to run this notebook is in **Google Colab** — no installation 
 ## Limitations
 
 - The dataset comes from a single courier company in Brazil with only 740 records from 36 employees, so findings may not generalize to other companies or industries.
-- Even after fixing the skewed-target issue with a log transformation, the final model only explains about 35% of the variation (R² = 0.35) in absenteeism hours, and still underpredicts the small number of extreme, long absences — a real limitation of the available data, not of the modeling approach.
+- Even after fixing the skewed-target issue with a log transformation, the final model only explains about 35% of the variation (R² = 0.35) in absenteeism hours, and still underpredicts the small number of extreme, long absences - a real limitation of the available data, not of the modeling approach.
 
 ## Author
 
