@@ -1,6 +1,6 @@
 # Workplace Absenteeism Prediction
 
-An end-to-end data science project that predicts how many hours an employee is likely to be absent from work, using the **Absenteeism at Work** dataset from the UCI Machine Learning Repository.
+A beginner, end-to-end data science project that predicts how many hours an employee is likely to be absent from work, using the **Absenteeism at Work** dataset from the UCI Machine Learning Repository.
 
 ## Project Overview
 
@@ -26,11 +26,12 @@ This is a supervised **regression** problem.
    - `BMI_Category` — Body Mass Index classified using standard WHO bands.
    - `Workload_Level` — daily workload split into Low / Medium / High.
 4. **Preprocessing** — categorical columns one-hot encoded; numeric columns scaled with `StandardScaler` fit only on the training set to avoid data leakage; 80/20 train/test split with `random_state=42`.
-5. **Modeling** — four regression models trained and compared on an identical train/test split.
-6. **Hyperparameter tuning** — the Random Forest Regressor tuned with `GridSearchCV` (5-fold cross-validation) over `n_estimators`, `max_depth`, and `min_samples_leaf`.
-7. **Evaluation** — every model scored with MAE, MSE, RMSE and R².
-8. **Interpretation & error analysis** — feature importance, actual-vs-predicted plot, residual analysis, and a look at the worst-predicted cases.
-9. **Business recommendations** — five recommendations for management, tied directly to the findings, plus dataset/model limitations.
+5. **Target transformation** — `Absenteeism time in hours` is heavily right-skewed with extreme outliers, which was initially producing poor R² scores and a large gap between RMSE and MAE. Every model is trained on `log(hours + 1)` instead of the raw value, with predictions converted back to real hours (`exp(x) - 1`, clipped at 0) before any metric is calculated.
+6. **Modeling** — four regression models trained and compared on an identical train/test split.
+7. **Hyperparameter tuning** — the Random Forest Regressor tuned with `GridSearchCV` (5-fold cross-validation) over `n_estimators`, `max_depth`, and `min_samples_leaf`.
+8. **Evaluation** — every model scored with MAE, MSE, RMSE and R², all in real hours.
+9. **Interpretation & error analysis** — feature importance, actual-vs-predicted plot, residual analysis, and a look at the worst-predicted cases.
+10. **Business recommendations** — five recommendations for management, tied directly to the findings, plus dataset/model limitations.
 
 ## Models Tested
 
@@ -43,29 +44,26 @@ This is a supervised **regression** problem.
 
 ## Final Result
 
-The final model selected was **Random Forest Regressor (tuned)**, chosen because it had the lowest RMSE on the test set among all candidates.
+The final model selected was the **untuned Random Forest Regressor**, chosen because it had the lowest RMSE and highest R² on the test set among all five candidates (the 4 base models plus the tuned Random Forest) — it even outperformed its own hyperparameter-tuned version on this test split.
 
 | Metric | Value |
 |---|---|
-| MAE | 4.29 hours |
-| MSE | 60.08 |
-| RMSE | 7.75 hours |
-| R² | -0.01 |
+| MAE | 3.02 hours |
+| MSE | 38.59 |
+| RMSE | 6.21 hours |
+| R² | 0.35 |
 
-**Note on R²:** R² stays close to zero for every model tested in this project. This is not a bug — it is a direct consequence of the dataset being small (706 rows) and the target variable being heavily skewed with a handful of extreme outliers (absences of 40–120 hours). Even a naive "always predict the average" baseline scores a negative R² on this test split. MAE and RMSE, expressed directly in hours, are the more stable and practically useful metrics here, and are what the final model was actually selected on.
+**Note on the log-transform fix:** An earlier version of this project trained models directly on the raw, heavily right-skewed `Absenteeism time in hours`, which produced R² scores near zero or negative and an RMSE noticeably larger than MAE — a classic sign of a few extreme outliers dominating the squared-error metrics. Training every model on `log(hours + 1)` instead (converting predictions back to real hours before scoring) fixed this: R² for three of the four models moved from negative to positive, and both MAE and RMSE dropped substantially. A single Decision Tree is the exception — it became markedly *less* reliable under the log transform, which highlights how unstable a single tree can be on a small (706-row) dataset compared to the ensemble methods (Random Forest, Gradient Boosting).
 
 ## How to Run the Notebook
 
-Quick View (No Setup Needed)
-
-Just want to see the analysis? Click on `Workplace_Absenteeism_Prediction.ipynb` above — GitHub renders the notebook directly in your browser, with all charts and results already visible. No installation required.
-
-Want to actually run the code yourself without installing anything locally? Open it in Google Colab:
+The easiest way to run this notebook is in **Google Colab** — no installation required.
 
 1. Go to [Google Colab](https://colab.research.google.com).
-2. Click **File → Open notebook → GitHub** tab.
+2. Click **File → Open notebook**, then select the **GitHub** tab.
 3. Paste this repository's URL and open `Workplace_Absenteeism_Prediction.ipynb`.
-4. Upload `Absenteeism_at_work.csv` using the file icon on the left sidebar before running the cells, since Colab doesn't automatically see files from the GitHub repo.
+4. Before running the cells, upload `Absenteeism_at_work.csv` into the Colab session using the file icon on the left sidebar (Colab doesn't automatically see files sitting in the GitHub repo — only the notebook itself gets opened).
+5. Run all cells from top to bottom (`Runtime → Run all`). All the required libraries (pandas, numpy, matplotlib, seaborn, scikit-learn) are already installed in Colab, so no `pip install` step is needed.
 
 ## Repository Contents
 
@@ -76,7 +74,7 @@ Want to actually run the code yourself without installing anything locally? Open
 ## Limitations
 
 - The dataset comes from a single courier company in Brazil with only 740 records from 36 employees, so findings may not generalize to other companies or industries.
-- The target variable has extreme outliers that are difficult for any model trained on this amount of data to predict precisely, which keeps R² low even for the best-performing model.
+- Even after fixing the skewed-target issue with a log transformation, the final model only explains about 35% of the variation (R² = 0.35) in absenteeism hours, and still underpredicts the small number of extreme, long absences — a real limitation of the available data, not of the modeling approach.
 
 ## Author
 
